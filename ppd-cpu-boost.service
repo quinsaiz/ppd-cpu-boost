@@ -2,6 +2,8 @@
 Description=CPU turbo boost sync with power-profiles-daemon
 Wants=power-profiles-daemon.service
 After=power-profiles-daemon.service graphical.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
 
 [Service]
 Type=simple
@@ -11,8 +13,6 @@ StandardOutput=journal
 StandardError=journal
 Restart=on-failure
 RestartSec=3s
-StartLimitIntervalSec=60
-StartLimitBurst=5
 SyslogIdentifier=ppd-cpu-boost
 
 NoNewPrivileges=yes
